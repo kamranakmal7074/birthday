@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Baccha ❤️</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      overflow:hidden;
+      font-family:Arial, sans-serif;
+      background:linear-gradient(135deg,#ff4b91,#ff8fb1);
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+    }
+
+    .card{
+      width:90%;
+      max-width:850px;
+      background:rgba(255,255,255,0.95);
+      padding:40px;
+      border-radius:25px;
+      text-align:center;
+      box-shadow:0 0 30px rgba(0,0,0,0.25);
+      z-index:10;
+      animation:fade 2s ease;
+      backdrop-filter:blur(10px);
+    }
+
+    h1{
+      color:#ff2e63;
+      font-size:45px;
+      margin-bottom:20px;
+      animation:glow 2s infinite alternate;
+    }
+
+    p{
+      font-size:20px;
+      color:#333;
+      line-height:1.9;
+      margin-bottom:20px;
+    }
+
+    .heart-main{
+      font-size:60px;
+      animation:beat 1s infinite;
+      margin-bottom:15px;
+    }
+
+    .btn{
+      margin-top:20px;
+      padding:15px 35px;
+      border:none;
+      background:#ff2e63;
+      color:white;
+      font-size:18px;
+      border-radius:50px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:scale(1.1);
+      background:#ff0055;
+    }
+
+    .message{
+      margin-top:20px;
+      font-size:24px;
+      color:#ff2e63;
+      display:none;
+      animation:fade 1s ease;
+    }
+
+    /* Floating Hearts */
+
+    .heart{
+      position:absolute;
+      top:-50px;
+      color:white;
+      font-size:25px;
+      animation:fall linear infinite;
+      opacity:0.8;
+    }
+
+    @keyframes fall{
+      0%{
+        transform:translateY(-10vh) rotate(0deg);
+      }
+      100%{
+        transform:translateY(110vh) rotate(360deg);
+      }
+    }
+
+    @keyframes beat{
+      0%{transform:scale(1);}
+      50%{transform:scale(1.2);}
+      100%{transform:scale(1);}
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes glow{
+      from{
+        text-shadow:0 0 10px #ff4b91;
+      }
+      to{
+        text-shadow:0 0 25px #ff0055;
+      }
+    }
+
+    .music-text{
+      margin-top:15px;
+      color:#666;
+      font-size:15px;
+    }
+
+    @media(max-width:768px){
+      h1{
+        font-size:32px;
+      }
+
+      p{
+        font-size:17px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Falling Hearts -->
+  <script>
+    for(let i=0;i<40;i++){
+      let heart=document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML="❤️";
+
+      heart.style.left=Math.random()*100+"vw";
+      heart.style.animationDuration=(3+Math.random()*5)+"s";
+      heart.style.fontSize=(15+Math.random()*30)+"px";
+
+      document.body.appendChild(heart);
+    }
+  </script>
+
+  <div class="card">
+
+    <div class="heart-main">❤️</div>
+
+    <h1>Happy Birthday Baccha ❤️</h1>
+
+    <p>
+      Aaj tumhara special day hai, aur sabse pehle main tumse maafi maangna chahta hoon.
+      Un sab moments ke liye jab maine tumhe hurt kiya, tumhari feelings ko samajhne mein galti ki,
+      ya tumhe upset kiya.
+    </p>
+
+    <p>
+      Main perfect nahi hoon, lekin ek baat hamesha sach rahegi —
+      tum meri zindagi ka sabse pyara hissa ho ❤️
+    </p>
+
+    <p>
+      Tumhari smile meri duniya ko beautiful bana deti hai.
+      Main dua karta hoon ke tumhari life hamesha happiness,
+      success aur endless smiles se bhari rahe ✨
+    </p>
+
+    <p>
+      Chahe kitni bhi fights ho jayein,
+      meri mohabbat tumhare liye kabhi kam nahi hogi ❤️
+    </p>
+
+    <button class="btn" onclick="showLove()">
+      Click Me Baccha ❤️
+    </button>
+
+    <div class="message" id="loveMessage">
+      I Love You So Much Jaan ❤️✨
+    </div>
+
+    <div class="music-text">
+      🎵 Romantic Birthday Tune Playing...
+    </div>
+
+    <!-- Music -->
+    <audio autoplay loop>
+      <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+    </audio>
+
+  </div>
+
+  <script>
+    function showLove(){
+      document.getElementById("loveMessage").style.display="block";
+    }
+  </script>
+
+</body>
+</html>
